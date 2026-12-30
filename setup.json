@@ -1,0 +1,12 @@
+{
+  "intro": "Every setting is optional. Colours are hex values such as #ff9fc2.",
+  "next": "Restart cliamp, press v until you reach hanami, then V for full screen.",
+  "fields": {
+    "far": {"default": "#c45c90"},
+    "mid": {"default": "#ec74a6"},
+    "near": {"default": "#ff9fc2"},
+    "flash": {"default": "#ff4d6d"},
+    "pile": {"default": "#e0435f"},
+    "glyphs": {"choices": ["octant", "quadrant"], "default": "octant", "help": "Choose quadrant if you see empty boxes instead of petals."}
+  }
+}

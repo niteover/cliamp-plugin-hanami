@@ -16,6 +16,8 @@ Pixel cherry blossoms for [cliamp](https://github.com/bjarneo/cliamp). Petals fa
 cliamp plugins install niteover/cliamp-plugin-hanami
 ```
 
+hanami 2 is a WebAssembly plugin for cliamp 3. It needs no permissions. If you had the Lua version, install it again with the command above: your settings stay. cliamp 2.5 and older can still run `hanami.lua` from this repository.
+
 Press `v` in cliamp until you reach **hanami**. You can also select it from the `Ctrl+V` picker, or set it as the default in `~/.config/cliamp/config.toml`:
 
 ```toml
@@ -26,7 +28,7 @@ Press `V` for full screen, where it looks best.
 
 ## Configuration
 
-All settings are optional. Add the ones you need to `~/.config/cliamp/config.toml`:
+All settings are optional. Run `cliamp setup hanami`, or add the ones you need to `~/.config/cliamp/config.toml`, then restart cliamp:
 
 ```toml
 [plugins.hanami]
@@ -50,7 +52,17 @@ hanami needs true colour and a terminal that can draw Unicode 16 octants (U+1CD0
 
 ## Performance
 
-cliamp gives a visualizer 50 ms per frame. hanami usually needs 5–25 ms. In a huge full-screen terminal, such as 4K with a small font, it thins out the petals until frames fit again.
+cliamp gives a visualizer 50 ms per frame. On an M2 MacBook Air, hanami averages under 17 ms even in a 900×250 terminal.
+
+## Build
+
+You need Rust with the `wasm32-unknown-unknown` target.
+
+```sh
+cargo test
+cliamp plugins build .
+cliamp plugins test hanami.wasm
+```
 
 ## License
 
